@@ -3,6 +3,14 @@
 > 2026-11-27: apex-complock replaced apex-testing in this repo. apex-testing's per-line notes now live in
 > [apex-testing-NOTES.md](apex-testing-NOTES.md); the old files are in git history (commit 8042cb9).
 
+> **2026-12-11, build 6905 (winter patch):** `gameinfo.gi` needs no change (SearchPaths and PGIVersion unchanged; the
+> new stock line `phys_cull_internal_mesh_contacts 1` is already set; `tools/lint.py` finds no dead lines). Valve
+> replaced the video settings `r_arealights` and `shaderquality` with one Shader Quality setting
+> (`r_citadel_shader_quality`, 0 low / 1 medium / 2 high, default 2; high includes area lights). `video.txt` now sets
+> it to 0, which matches the old area lights off + shaderquality 0. Before this fix, area lights were back on for
+> anyone using this pack. Older HUD++ crashes the game on 6905 (the Christmas Broker's new HUD panels): download a
+> fresh CompLock pack (10 Dec 2026 hotfix or later) and re-copy this `gameinfo.gi`, because the patch replaced it.
+
 **What it is:** `apex-testing/gameinfo.gi` with CompLock's CPU-side `gameinfo.gi` lines added (tagged `[cl2]`), meant to
 run **together with CompLock's mod paks** in `game/citadel/addons`. Built 2026-11-25 against build 6868.
 
