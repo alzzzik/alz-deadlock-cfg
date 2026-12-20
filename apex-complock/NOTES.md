@@ -30,9 +30,14 @@ This PC measured 30-40 FPS lower once before when liv's engine sections were swa
 **What's in it**
 - Everything in apex-testing (liv's engine sections, GPU-side cuts, particle CPU fallback, the `[zv]` lines).
 - `[cl2]` CompLock lines: HUD++ support lines, IK / foot lock / facial morphs off, camera soft collision off,
-  `cloth_update false`, props break with no pieces, small render extras, and Valve's
+  props break with no pieces, small render extras, and Valve's
   `sc_layer_batch_threshold_fullsort` at 80 instead of 20. These were all on during alex's CompLock sessions, so the
   only real change from those sessions is apex's lines and engine sections coming back.
+- Cloth (2026-12-20): `cloth_update false` is commented out, so capes and coats move as in the stock game. To freeze
+  them for a little CPU, uncomment it or use the "Moving cloth" switch in Deadlock Config Manager. CompLock's
+  "Cloth simulation off" option removes cloth from 17 heroes' models instead and clashes with skin mods; leave it off
+  if you want cloth. Its +2.8% avg / +3.4% 1% low was measured with that model change, so cloth on costs less than that
+  here (not measured).
 - Left out of CompLock's file on purpose: `r_farz`/`r_mapextents 7000` (distant players pop in), bilinear filtering,
   `citadel_boss_glow_disabled`, damage-indicator size tweaks and `audio_viewing_damage_*` (hide information),
   `sc_instanced_mesh_motion_vectors 0` (DLSS ghosting), lines that do nothing (`default_fov`, `viewmodel_fov`,

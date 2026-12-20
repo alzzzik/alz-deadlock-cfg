@@ -45,7 +45,8 @@ Do the CompLock steps below first.
 **Mods:**
 - CompLock's Cloth simulation off pak replaces the models of the heroes who have cloth, so it clashes with skin mods
   for those heroes (CompLock's own warning). If you run skins through Deadlock Mod Manager, leave that one option off.
-  This `gameinfo.gi` still sets `cloth_update false`, which is safe with any mod.
+  Cloth moves normally by default (`cloth_update false` is commented out). To freeze capes and coats without touching
+  models, uncomment that line or use the "Moving cloth" switch in Deadlock Config Manager. That is safe with any mod.
 - CompLock moves its paks to free `pakNN` slots if Deadlock Mod Manager already uses them. It never overwrites
   another mod's pak.
 

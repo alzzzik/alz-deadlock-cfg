@@ -702,7 +702,7 @@ GameInfo
         // Camera, cloth, props
         citadel_camera_soft_collision                    "0"      // no 128 camera traces per frame; camera snaps in at walls
         citadel_camera_soft_collision_multi_thread       "0"
-        cloth_update                                     "false"  // capes and coats hang frozen (CompLock's file had this on during your CompLock sessions)
+//      cloth_update                                     "false"  // left at the game default so cloth moves normally. Uncomment to freeze capes and coats (DCM's "Moving cloth" switch does it for you)
         props_break_max_pieces_perframe                  "0"      // apex had 1; crates break with no pieces
         // Small render-side extras
         r_haircull_percent                               "100"
