@@ -8,6 +8,7 @@ A Deadlock `gameinfo.gi` FPS config that keeps mods working (skins, HUD and part
 |---|---|
 | [`stable/`](stable) | You want a safe start. Any GPU, any mods. |
 | [`apex-complock/`](apex-complock) | You run CompLock's mod paks (Particle Pruning, Sound stack cap, HUD++) on an NVIDIA RTX card. This is alz's daily config: about 106 1% lows vs 82 for the old alz config over 18 sessions. |
+| [`lowend-complock-test/`](lowend-complock-test) | **Test.** You have a low-FPS PC and turn on every FPS option in the CompLock app. apex-complock with every looks-for-FPS trade that hides no information: 67% render scale, bilinear, lowest textures, less VRAM held. Not benchmarked yet; see its NOTES.md for install order. |
 
 Each folder has a `gameinfo.gi` and a `video.txt`, so you can drop them straight in.
 
