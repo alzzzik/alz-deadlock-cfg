@@ -1,4 +1,4 @@
-// alz deadlock cfg - lowend-complock-test (TEST, 2026-12-20, build 6916): apex-complock pushed as far as it goes for low-FPS PCs, for use WITH every FPS option in the CompLock app. Every change from apex-complock is tagged [low]; see lowend-complock-test/NOTES.md. github.com/alzzzik/alz-deadlock-cfg - GPL-3.0
+// lowend-complock-test (TEST): apex-complock pushed further for low-FPS PCs, use with every CompLock FPS option. Build 6916, 2026-12-20. github.com/alzzzik/alz-deadlock-cfg - GPL-3.0
 
 
 GameInfo
@@ -574,7 +574,7 @@ GameInfo
 
         // --- Input and frame pacing ---
         engine_accurate_input_processing_delta_time  "true"
-        engine_max_ticks_to_simulate                 "3"      // [low] apex 2. At 2 the client drops ticks below ~32 FPS (rubber-banding); 3 holds down to ~21 FPS and still stops the catch-up spiral
+        engine_max_ticks_to_simulate                 "3"      // [low] apex 2. At 2 the simulation slows against real time below ~32 FPS (64 tick); 3 holds down to ~21 FPS and still stops the catch-up spiral
 
         // --- Things not drawn (deliberate, same as alz) ---
         r_drawropes                                  "false"  //[cheat]
@@ -651,8 +651,9 @@ GameInfo
         rtx_texture_resolution                       "64"
         v8_maximum_heap_size_mb                      "1024"   // more headroom for script HUD mods
         cl_generate_postdataupdatepreserved          "false"  //[zv] skip update callbacks for entities that did not change. Watch: idle things that stop updating.
-        panorama_min_comp_layer_cache_cost           "0"      //[zv] let the UI cache every composition layer. Sqooky: about 300 MB more VRAM. [low] kept: saves CPU, and CompLock measured HUD++ with it. On a 4 GB card or less, delete this line and the next.
-        panorama_comp_layer_lru_lifetime             "4"      //[zv] keep cached UI layers 4 s (Valve 1). Watch HUD mods / VRAM in long sessions.
+//[low] panorama_min_comp_layer_cache_cost    "0"      // [low] off by default here (apex on): caching every UI layer costs about 300 MB of VRAM (Sqooky), too much for 4-6 GB cards.
+//                                                      With 8 GB or more, remove the // on this line and the next: it saves UI CPU time, and CompLock measured HUD++ with it on.
+//[low] panorama_comp_layer_lru_lifetime      "4"      // keep cached UI layers 4 s (Valve 1). Goes with the line above.
 
         // --- Wind and ropes (already invisible: wind strength 0, ropes hidden) ---
         r_world_wind_strength                        "0"
@@ -714,13 +715,13 @@ GameInfo
         r_impacts_alt_orientation                        "false"
         // [low] From CompLock's gameinfo.gi lines that apex-complock left out. None of them hides gameplay information.
         fx_drawmetalspark                                "false"  // [low] no metal sparks on bullet impacts
-        sc_instanced_mesh_motion_vectors                 "0"      // [low] skips motion vectors for instanced meshes. This video.txt uses FSR 1, which needs none.
+        sc_instanced_mesh_motion_vectors                 "0"      // [low] skips motion vectors for instanced meshes. This video.txt uses Stretch upscaling, which needs none.
                                                                   //       DELETE this line if you switch to DLSS, FSR2 or FSR3 (they would ghost on props).
 
         // --- [low] CompLock app options. Once this file replaces CompLock's gameinfo.gi, the app stops writing gameinfo.gi, ---
         // --- so the gameinfo lines of every FPS option have to live here. (cloth_update false and the HUD++ lines are above.) ---
-        cl_disable_ragdolls                              "true"   //[cheat] "Ragdolls off". CompLock warns players caught in Doorman's ult sometimes fade.
-        citadel_unit_status_breakpoint_line_small_amt    "1000000" // "Health tick lines off": the engine stops building a panel per health tick (CompLock +1.0% avg / +1.2% low).
+        cl_disable_ragdolls                              "true"   //[cheat] "Ragdolls off". Known bug (CompLock's warning): players caught in Doorman's ult can fade out. Delete the line if that matters to you.
+        citadel_unit_status_breakpoint_line_small_amt    "1000000" // "Health tick lines off": no 250 HP tick marks (the 1000 HP marks stay), so the engine stops building a panel per tick (CompLock +1.0% avg / +1.2% low).
                                                                   //       Health bars lose their tick marks. Delete the line if you read fights by ticks.
         sc_clutter_density_full_size                     "0.5"
         sc_clutter_density_none_size                     "1"
