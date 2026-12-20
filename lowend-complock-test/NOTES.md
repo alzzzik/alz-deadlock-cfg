@@ -1,6 +1,9 @@
-# lowend-complock: notes
+# lowend-complock-test: notes
 
-**What it is:** `apex-complock` retuned for PCs that run Deadlock at low FPS (roughly 4-8 GB of VRAM, a 4-6 core CPU,
+> **TEST config.** It trades looks for FPS everywhere it can without hiding gameplay information or breaking mods.
+> If it proves out, it gets renamed `lowend-complock`.
+
+**What it is:** `apex-complock` pushed as far as it goes for PCs that run Deadlock at low FPS (roughly 4-8 GB of VRAM, a 4-6 core CPU,
 16 GB of RAM or less), meant to run with **every FPS option in the CompLock app turned on**. Built 2026-12-20 against
 build 6916. `tools/lint.py` finds 0 dead lines, and Valve's stock ConVars block is unchanged since 6905.
 
@@ -39,15 +42,19 @@ still sets `cloth_update false`, which is safe with any mod.
 | `MinStreamingPoolSizeMB` | 2048 | 1024 (Valve) | A 2 GB minimum texture pool overcommits small cards. Overcommit shows up as 1% low spikes, not average FPS. |
 | `IndexBufferPoolSizeMB` | 128 | 32 (Valve) | Less VRAM held up front. |
 | `VulkanStagingPMBSizeLimitMB` | 768 | 384 (Valve) | Same. |
-| `r_texturefilteringquality` | 5 (16x aniso) | removed: Valve's 1 (trilinear) | Aniso is nearly free on a new card but not on old GPUs and iGPUs. Cost: floors blur at steep angles. Bilinear (0) shimmers, so it was not used. |
+| `r_texturefilteringquality` | 5 (16x aniso) | 0 (bilinear) | Cheapest texture sampling; matters most on old GPUs and iGPUs. Cost: floors blur at angles and far textures shimmer. Delete the line for Valve's trilinear. |
+| `r_late_particle_job_sync` | `[test]` | 1 | Particle jobs are collected later in the frame, so the main thread waits on them less. In Sqooky, OptiLock and ghempy53. Comment it out on any crash. |
+| `citadel_npc_ticks_per_anim_update` | `[test]` | 3 | Troopers animate every 3rd tick instead of every 2nd. Replicated, so the server may ignore it. |
 | `engine_max_ticks_to_simulate` | 2 | 3 | At 2 the client drops ticks whenever a frame takes more than 2 ticks (below ~32 FPS), which rubber-bands. 3 holds down to ~21 FPS and still stops the catch-up spiral. |
 | `fx_drawmetalspark` | not set | false | From CompLock's file. No sparks on metal hits. |
 | `sc_instanced_mesh_motion_vectors` | not set | 0 | From CompLock's file. Only safe without a temporal upscaler: delete it if you use DLSS, FSR2 or FSR3. |
 | `cl_disable_ragdolls` | not set | true | CompLock's Ragdolls off option. Doorman's ult can make players fade. |
 | `citadel_unit_status_breakpoint_line_small_amt` | not set | 1000000 | CompLock's Health tick lines off option. Health bars lose their tick marks. |
 | video `r_citadel_upscaling` | 4 (DLSS) | 1 (FSR 1) | Works on every GPU, and its cost is tiny. |
-| video `mat_viewportscale` | 0.58 | 0.77 | 1080p renders at about 830p. 0.85 if too soft, 0.67 for more FPS. |
-| video `r_texture_stream_mip_bias` | 2 | 3 | One step below the menu's Low. Less VRAM and bandwidth. Never above 4 (Sinner's Sacrifice lights break). |
+| video `r_citadel_antialiasing` | 1 (FXAA) | 0 | One less full-screen pass. Edges stair-step a little. |
+| video `r_citadel_fsr_enable_mip_bias` | true | false | Otherwise FSR sharpens textures back up, which costs bandwidth. |
+| video `mat_viewportscale` | 0.58 | 0.67 | 1080p renders at 720p. Raise to 0.77 if it looks too soft. |
+| video `r_texture_stream_mip_bias` | 2 | 4 | Two steps below the menu's Low (liv's compylock value). Less VRAM and bandwidth. Never above 4 (Sinner's Sacrifice lights break). |
 | video `r_dlss_preset` | 10 | 6 | Only used if you switch to DLSS: the CNN model is cheaper than Transformer on RTX 20/30/40. |
 
 Kept on purpose:
@@ -67,8 +74,9 @@ Use DLSS instead of FSR 1: in `video.txt` set `r_citadel_upscaling 4`, `r_citade
 
 ## Next things to try (one at a time)
 
-The `[test]` lines inherited from apex-complock (`r_particle_max_detail_level 2`, `r_late_particle_job_sync 1`, the
-threaded physics lines) matter most on a weak CPU. Try them one per session and compare 1% lows.
+The remaining `[test]` lines (`r_particle_max_detail_level 2`, the threaded physics lines) matter most on a weak CPU.
+`r_particle_max_detail_level` stays off because it can drop parts of ability effects, and `panorama_worldpanel_update_culling`
+stays off because far health bars can show stale numbers. Try them one per session and compare 1% lows.
 
 ## Results log
 

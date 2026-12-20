@@ -1,4 +1,4 @@
-// alz deadlock cfg - lowend-complock (2026-12-20, build 6916): apex-complock tuned for low-FPS PCs (4-8 GB VRAM, 4-6 core CPU), for use WITH every FPS option in the CompLock app. Every change from apex-complock is tagged [low]; see lowend-complock/NOTES.md. github.com/alzzzik/alz-deadlock-cfg - GPL-3.0
+// alz deadlock cfg - lowend-complock-test (TEST, 2026-12-20, build 6916): apex-complock pushed as far as it goes for low-FPS PCs, for use WITH every FPS option in the CompLock app. Every change from apex-complock is tagged [low]; see lowend-complock-test/NOTES.md. github.com/alzzzik/alz-deadlock-cfg - GPL-3.0
 
 
 GameInfo
@@ -623,8 +623,8 @@ GameInfo
         r_citadel_disable_particle_lights            "true"   //[fight] Valve dev tip. Ability effects still draw; they stop lighting floor and heroes. Light count grows with fight size. Flip 0/1 live to compare.
 
         // --- Textures ---
-        // [low] r_texturefilteringquality line removed: Valve's default 1 (trilinear) instead of apex's 16x aniso. Aniso is close to free on a
-        //       modern card but not on old GPUs and iGPUs. Floors and roads blur at steep angles. 0 (bilinear) shimmers, so it is not used.
+        r_texturefilteringquality                    "0"      // [low] bilinear (apex 5 = 16x aniso, Valve 1 = trilinear). Cheapest texture sampling; matters most on old GPUs and iGPUs.
+        //                                                      Cost: floors blur at angles and distant textures shimmer. Delete the line for Valve's trilinear.
         r_texture_budget_threshold                   "0.7"
         r_texture_budget_update_period               "0.5"
 
@@ -727,8 +727,8 @@ GameInfo
 
         // --- [test] One at a time. Each has a stated mechanism and no measurement. ---
 //[test] r_particle_max_detail_level                 "2"      // skips effect parts that need detail level 3. Console must print 2. NEVER 0 (ability visuals go missing).
-//[test] r_late_particle_job_sync                    "1"      // waits for particle jobs later in the frame. In Sqooky, OptiLock and ghempy53. Revert on any crash.
-//[test] citadel_npc_ticks_per_anim_update           "3"      // troopers and other NPCs animate every 3rd tick instead of every 2nd. Nobody ships this.
+        r_late_particle_job_sync                     "1"      // [low] promoted from [test]: waits for particle jobs later in the frame, so the main thread is not stalled on them. In Sqooky, OptiLock and ghempy53. Comment it out on any crash.
+        citadel_npc_ticks_per_anim_update            "3"      // [low] promoted from [test]: troopers and other NPCs animate every 3rd tick instead of every 2nd. Replicated: the server may override it.
 //[test] panorama_worldpanel_update_culling          "true"   // stops updating far or tiny health bars. Their numbers can be stale until you get close.
 //[test] phys_threaded_cloth_bone_update             "true"   // the next four move bone/physics work off one thread. Valve ships them off; OptiLock turns them on. Crash risk.
 //[test] phys_threaded_kinematic_bone_update         "true"
