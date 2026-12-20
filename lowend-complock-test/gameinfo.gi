@@ -704,7 +704,7 @@ GameInfo
         // Camera, cloth, props
         citadel_camera_soft_collision                    "0"      // no 128 camera traces per frame; camera snaps in at walls
         citadel_camera_soft_collision_multi_thread       "0"
-        cloth_update                                     "false"  // capes and coats hang frozen (CompLock's file had this on during your CompLock sessions)
+//      cloth_update                                     "false"  // left at the game default so cloth moves normally. Uncomment to freeze capes and coats (DCM's "Moving cloth" switch does it for you)
         props_break_max_pieces_perframe                  "0"      // apex had 1; crates break with no pieces
         // Small render-side extras
         r_haircull_percent                               "100"
@@ -719,7 +719,7 @@ GameInfo
                                                                   //       DELETE this line if you switch to DLSS, FSR2 or FSR3 (they would ghost on props).
 
         // --- [low] CompLock app options. Once this file replaces CompLock's gameinfo.gi, the app stops writing gameinfo.gi, ---
-        // --- so the gameinfo lines of every FPS option have to live here. (cloth_update false and the HUD++ lines are above.) ---
+        // --- so the gameinfo lines of every FPS option have to live here. (cloth_update and the HUD++ lines are above.) ---
         cl_disable_ragdolls                              "true"   //[cheat] "Ragdolls off". Known bug (CompLock's warning): players caught in Doorman's ult can fade out. Delete the line if that matters to you.
         citadel_unit_status_breakpoint_line_small_amt    "1000000" // "Health tick lines off": no 250 HP tick marks (the 1000 HP marks stay), so the engine stops building a panel per tick (CompLock +1.0% avg / +1.2% low).
                                                                   //       Health bars lose their tick marks. Delete the line if you read fights by ticks.
